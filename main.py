@@ -40,5 +40,13 @@ def write_entry() -> Path:
         return target
 
 
+def self_check(path: Path) -> None:
+    """Read the entry back and prove it fits the gate: one line, <=200."""
+    written = path.read_text(encoding="utf-8")
+    assert written == LINE + "\n", "entry.txt does not match LINE"
+    assert "\n" not in LINE and 1 <= len(LINE) <= 200, "gate: one line, 1-200"
+    assert LINE.strip(), "gate: not only white space"
+
+
 if __name__ == "__main__":
-    write_entry()
+    self_check(write_entry())
